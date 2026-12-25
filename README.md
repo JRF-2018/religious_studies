@@ -11,6 +11,7 @@ JRF『宗教学雑考集』などの議論に、コンピュータによるシ�
 | **有神論の基本定理** | | |
 | [第1冊](theism_theorem/theism_theorem_1.ipynb) [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JRF-2018/religious_studies/blob/master/theism_theorem/theism_theorem_1.ipynb) | 隠れた前提を書き出し、証明し、崩れ方を見る。「我々」と「我」の因果応報、大集団の天井、信仰の双安定、狂信、タブー | 0.3 |
 | [第2冊](theism_theorem/theism_theorem_2.ipynb) [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JRF-2018/religious_studies/blob/master/theism_theorem/theism_theorem_2.ipynb) | 信仰の維持。占い、祈り、感謝、タブー、祭り、現実の救い | 0.2 |
+| [第3冊](theism_theorem/theism_theorem_3.ipynb) [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JRF-2018/religious_studies/blob/master/theism_theorem/theism_theorem_3.ipynb) | 誰が信じるべきか。立て直しの種火、核となる層の理解、兄弟愛、他人は善という錯覚 | 0.1 |
 | **神の理論** | | |
 | [第1冊](god_theory/god_theory_1.ipynb) [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JRF-2018/religious_studies/blob/master/god_theory/god_theory_1.ipynb) | 全知と全能。mext(デフォルト論理)の二つの Extension とみて、そのあいだの誘因を調べる。「くつがえす力」は善か | 0.4 |
 | **多層目的** | | |
