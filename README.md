@@ -15,6 +15,7 @@ JRF『宗教学雑考集』などの議論に、コンピュータによるシ�
 | [第4冊](theism_theorem/theism_theorem_4.ipynb) [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JRF-2018/religious_studies/blob/master/theism_theorem/theism_theorem_4.ipynb) | 両立と、理由を知った人の信仰。三冊の前提の無矛盾と独立、種火と見る人と声、神の有無からの独立、「神を愛し隣人を愛する」との両立 | 0.1 |
 | **神の理論** | | |
 | [第1冊](god_theory/god_theory_1.ipynb) [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JRF-2018/religious_studies/blob/master/god_theory/god_theory_1.ipynb) | 全知と全能。mext(デフォルト論理)の二つの Extension とみて、そのあいだの誘因を調べる。「くつがえす力」は善か | 0.4 |
+| [第2冊](god_theory/god_theory_2.ipynb) [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JRF-2018/religious_studies/blob/master/god_theory/god_theory_2.ipynb) | なぜ作り込むのか。直接に手を入れない神、奇跡をしない約束、奇跡の証拠が薄れることの働き、世界五分前仮説と神の目的 | 0.1 |
 | **多層目的** | | |
 | [第1冊](multilayer_purpose/multilayer_purpose_1.ipynb) [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JRF-2018/religious_studies/blob/master/multilayer_purpose/multilayer_purpose_1.ipynb) | 《目的の多層性》を数理で確かめる。和でも最大値でもない最適化と「怒らせない」調整 | 0.1.4 |
 | [第2冊](multilayer_purpose/multilayer_purpose_2.ipynb) [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JRF-2018/religious_studies/blob/master/multilayer_purpose/multilayer_purpose_2.ipynb) | 目的のまとまりは、学習の中で自然に現れるか | 0.2.3 |
