@@ -1,0 +1,8 @@
+/.lake
+*~
+.ipynb_checkpoints/
+__pycache__/
+/.venv/
+jrf_lean/
+.leandir
+mext_work/
