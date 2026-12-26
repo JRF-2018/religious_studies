@@ -87,6 +87,11 @@ theorem seed_not_watcher (u : ℝ → ℝ) (g oc o1 : ℝ) (hu : ∀ a b, a ≤ 
 theorem voice (z V k x v y : ℝ) (hv : 0 < v) : V * z - v * y ≤ V * z - k * x ↔ k * x / v ≤ y := by
   rw [div_le_iff₀ hv]; constructor <;> intro H <;> linarith
 
+/-- 核自身が救い一単位に b の値打ちを感じるなら、要る声は (k − b) x / v に減る。b ≥ k なら、声は要らない。 -/
+theorem voice_own (z V k b x v y : ℝ) (hv : 0 < v) :
+    V * z - v * y ≤ V * z - k * x + b * x ↔ (k - b) * x / v ≤ y := by
+  rw [div_le_iff₀ hv]; constructor <;> intro H <;> linarith
+
 /-! ## 第3章 神がいてもいなくても -/
 
 /-- 定理が成り立つこと。悪の割合が減れば、厚生 −q (h − g) は減らない。 -/
@@ -147,5 +152,11 @@ theorem law_lowers (g q R : ℝ) (hg : 0 ≤ g) (hq : 0 < q) (hq1 : q ≤ 1) (hR
 theorem overlap (g S p o : ℝ) (h : 0 < S * p) :
     g ≤ S * (p / 2 + o * (p / 2)) ↔ 2 * g / (S * p) - 1 ≤ o := by
   rw [sub_le_iff_le_add, div_le_iff₀ h]; constructor <;> intro H <;> linarith
+
+/-- 二つ目の種火のうち割合 c が危機を煽り、一人あたり e の善を打ち消すなら、立て直せるのは、c (o + e) がこれ以下のとき、そのときに限る。 -/
+theorem incite (g S p o c e : ℝ) (h : 0 < S * p) :
+    g ≤ S * (p / 2 + o * ((1 - c) * (p / 2)) - e * (c * (p / 2))) ↔ c * (o + e) ≤ 1 + o - 2 * g / (S * p) := by
+  have k : 2 * g / (S * p) * (S * p) = 2 * g := div_mul_cancel₀ _ h.ne'
+  constructor <;> intro H <;> nlinarith
 
 end TheismTheorem4

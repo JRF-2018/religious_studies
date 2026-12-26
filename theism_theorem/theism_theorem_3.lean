@@ -79,6 +79,25 @@ theorem watchers (m V zb z1 z0 k x : ℝ) (hV : 0 < V) (hz : z0 < z1) :
       ↔ k * x / (V * (z1 - z0)) ≤ m := by
   rw [div_le_iff₀ (mul_pos hV (sub_pos.mpr hz))]; constructor <;> intro H <;> linarith
 
+/-- 核自身が、救い一単位に b の値打ちを感じるなら、救いを続けるのに要る見る人は (k − b) x / (V (z₁ − z₀)) に減る。 -/
+theorem own_value (m V zb z1 z0 k b x : ℝ) (hV : 0 < V) (hz : z0 < z1) :
+    V * ((1 - m) * zb + m * z0) ≤ V * ((1 - m) * zb + m * z1) - k * x + b * x
+      ↔ (k - b) * x / (V * (z1 - z0)) ≤ m := by
+  rw [div_le_iff₀ (mul_pos hV (sub_pos.mpr hz))]; constructor <;> intro H <;> linarith
+
+/-- 核自身の値打ちが費用に届けば(k ≤ b)、見る人が一人もいなくても、救いを続けるほうがよい。 -/
+theorem own_enough (V z k b x : ℝ) (hb : k ≤ b) (hx : 0 ≤ x) : V * z ≤ V * z - k * x + b * x := by
+  nlinarith [mul_nonneg (sub_nonneg.mpr hb) hx]
+
+/-- 学んだことは忘れられる。毎期、割合 e だけ平時の見え方 d に近づくなら、危機で学んだ q は、等比で d に戻っていく。 -/
+theorem forget (T : ℝ → ℝ) (d e q : ℝ) (hT : ∀ t, T t = t + e * (d - t)) :
+    ∀ n : ℕ, T^[n] q - d = (1 - e) ^ n * (q - d) := by
+  intro n; induction n with
+  | zero => simp
+  | succ n ih =>
+    rw [Function.iterate_succ_apply', hT, pow_succ]
+    linear_combination (1 - e) * ih
+
 /-! ## 第4章 兄弟愛 -/
 
 /-- 一人で行う。信仰も政治もないとき、善を行うのに要る、他人一人への思いの重さは g/h。 -/
