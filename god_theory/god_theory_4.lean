@@ -42,4 +42,87 @@ theorem split_beats_mix (k p q : ℝ) (hk : 0 ≤ k) (hp : 0 ≤ p) (hq : 0 ≤ 
 theorem module_size (w c N : ℝ) (hw : 0 < w) : c ≤ w * N ↔ c / w ≤ N := by
   rw [div_le_iff₀ hw]; constructor <;> intro h <;> linarith
 
+/-! ## 第5章 四冊を、一つの社会に -/
+
+/-- 一つの世界を決める数。記号はノートの表のとおり(n は奇跡の率)。 -/
+structure World where
+  (g h m z k p q S x y R a b n s d L f w C N : ℚ)
+
+/-- 数の範囲。 -/
+def World.range (W : World) : Prop :=
+  0 < W.g ∧ 0 < W.h ∧ 0 ≤ W.m ∧ 0 ≤ W.z ∧ W.z ≤ 1 ∧ 0 ≤ W.k ∧ 0 ≤ W.p ∧ 0 ≤ W.q ∧ 0 ≤ W.S ∧ 0 ≤ W.x ∧
+  0 ≤ W.y ∧ W.y ≤ 1 ∧ 0 ≤ W.R ∧ 0 ≤ W.a ∧ W.a ≤ 1 ∧ 0 ≤ W.b ∧ W.b ≤ 1 ∧ 0 ≤ W.n ∧ W.n ≤ 1 ∧ 0 ≤ W.s ∧ W.s ≤ 1 ∧
+  0 < W.d ∧ W.d ≤ 1 ∧ 0 < W.L ∧ 0 < W.f ∧ 0 < W.w ∧ 0 < W.C ∧ 0 < W.N
+
+/-- 四冊の前提。番号はノートの表の番号から 1 を引いたもの。 -/
+def World.prem (W : World) : Fin 15 → Prop
+  | 0 => W.k + W.p + W.q ≤ 1
+  | 1 => 0 < W.k
+  | 2 => 0 < W.q
+  | 3 => W.g < W.h
+  | 4 => W.z < 1
+  | 5 => (1 - W.z) * W.h ≤ W.m
+  | 6 => W.g ≤ W.R * (W.a - W.b)
+  | 7 => 0 < W.b
+  | 8 => 0 < W.n
+  | 9 => W.f ≤ W.d * ((1 - W.s * W.n) * W.L)
+  | 10 => 1 ≤ W.s
+  | 11 => W.S * W.y < W.g
+  | 12 => W.g - W.S * W.y < W.x
+  | 13 => W.x ≤ W.p
+  | 14 => W.C ≤ W.w * W.N
+
+/-- 前提がすべて成り立つ世界。 -/
+def town : World :=
+  { g := 1/4, h := 1, m := 1, z := 9/10, k := 1/2, p := 1/4, q := 1/4, S := 1, x := 1/5, y := 1/10, R := 1,
+    a := 4/5, b := 3/10, n := 1/20, s := 1, d := 1/10, L := 10, f := 1/2, w := 3/10, C := 10, N := 100 }
+
+/-- 四冊の前提は、矛盾しない。 -/
+theorem consistent : ∃ W : World, W.range ∧ ∀ i, W.prem i := by
+  refine ⟨town, by norm_num [World.range, town], fun i => ?_⟩
+  fin_cases i <;> norm_num [World.prem, town]
+
+/-- 一つだけを破る世界。 -/
+def broken : Fin 15 → World
+  | 0 => { town with k := 1 }
+  | 1 => { town with k := 0 }
+  | 2 => { town with q := 0 }
+  | 3 => { town with h := 1/4 }
+  | 4 => { town with z := 1 }
+  | 5 => { town with m := 0 }
+  | 6 => { town with R := 0 }
+  | 7 => { town with b := 0 }
+  | 8 => { town with n := 0 }
+  | 9 => { town with f := 2 }
+  | 10 => { town with s := 1/2 }
+  | 11 => { town with S := 3 }
+  | 12 => { town with x := 1/10 }
+  | 13 => { town with p := 1/10 }
+  | 14 => { town with N := 10 }
+
+/-- どの前提も、残りの十四からは出ない。 -/
+theorem independent (i : Fin 15) : ∃ W : World, W.range ∧ ¬ W.prem i ∧ ∀ j, j ≠ i → W.prem j := by
+  refine ⟨broken i, ?_, ?_, fun j hj => ?_⟩
+  · fin_cases i <;> norm_num [World.range, broken, town]
+  · fin_cases i <;> norm_num [World.prem, broken, town]
+  · fin_cases i <;> fin_cases j <;> first | exact absurd rfl hj | norm_num [World.prem, broken, town]
+
+/-- 第3冊の上限を守る世界は、第2冊の「作り込む理由」の条件も満たす。 -/
+theorem limit_gives_design (g h m z : ℝ) (hg : 0 < g) (hz : z < 1) (h1 : (1 - z) * h ≤ m) :
+    (1 - z) * (h - g) ≤ m := by
+  nlinarith [mul_pos (sub_pos.mpr hz) hg]
+
+/-- 人が備え、しかも欺かれていないなら、必ず救う神ではありえない。 -/
+theorem honest_leaves (d f L n s : ℝ) (hd : 0 < d) (hL : 0 < L) (hf : 0 < f)
+    (h : f ≤ d * ((1 - s * n) * L)) (hs : s = 1) : n < 1 := by
+  subst hs
+  by_contra H
+  have h1 : 0 ≤ (n - 1) * (d * L) := mul_nonneg (by linarith) (mul_pos hd hL).le
+  nlinarith
+
+/-- 何もないところから始める世界では、くつがえす力は 0 でも 1 でもない。 -/
+theorem power_between (g k p q S x y : ℝ) (h1 : k + p + q ≤ 1) (hk : 0 < k) (hq : 0 < q)
+    (h2 : S * y < g) (h3 : g - S * y < x) (h4 : x ≤ p) : 0 < p ∧ p < 1 := by
+  constructor <;> linarith
+
 end GodTheory4
