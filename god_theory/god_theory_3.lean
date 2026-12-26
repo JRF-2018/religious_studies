@@ -36,12 +36,13 @@ theorem judge_iff (c d s : ℝ) (hc : 0 < c) (hs : s < 1) : c ≤ d / (1 - s) �
 /-! ## 第3章 偽善を善とする -/
 
 /-- 基準 t に届いた人の善だけを t と数えるより、届かない善もそのまま数えるほうが、どの人についても多い(少なくない)。 -/
-theorem strict_loses (r : ℝ → ℝ) (t : ℝ) (h : ∀ a, (t ≤ a ∧ r a = t) ∨ r a = 0) :
+theorem strict_loses (r : ℝ → ℝ) (t : ℝ) (h1 : ∀ a, t ≤ a → r a = t)
+    (h0 : ∀ a, a < t → r a = 0) :
     ∀ a, 0 ≤ a → r a ≤ a := by
   intro a ha
-  rcases h a with ⟨h1, h2⟩ | h0
-  · rw [h2]; exact h1
-  · rw [h0]; exact ha
+  rcases le_or_gt t a with k | k
+  · rw [h1 a k]; exact k
+  · rw [h0 a k]; exact ha
 
 /-- しるしが鋭い(a/c が大きい)ほど、値しない人に届く余分は少ない。a q ≤ p c は a/c ≤ p/q のこと。 -/
 theorem sharper_signal (a c p q g : ℝ) (ha : c < a) (hp : q < p) (hg : 0 ≤ g)
