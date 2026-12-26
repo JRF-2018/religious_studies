@@ -7,7 +7,7 @@ import Mathlib
 
 namespace NirvanaSociety1
 
-/-! ## 第1章 四つを同時には持てない -/
+/-! ## 第1章 五つを同時には持てない -/
 
 /-- 信仰 b が強いほど厚生 W が高く、教えを広めると信仰が下がる(φ b < b)なら、広めて厚生が下がらないことはない。 -/
 theorem inconvenient (W φ : ℝ → ℝ) (b : ℝ) (hF : ∀ u v, u < v → W u < W v) (hL : φ b < b) :
@@ -39,34 +39,41 @@ theorem lost_forever (T W : ℝ → ℝ) (a b x y : ℝ) (hT : ∀ u v, u ≤ v 
     ∀ n : ℕ, W (T^[n] x) < W (T^[n] y) := fun n =>
   hF _ _ (((trap_below T hT a x ha hx n).trans_lt hab).trans_le (trap_above T hT b y hb hy n))
 
-/-- 四つの条件。t = 1 は教えが「来世はない」を含むこと、d は信仰の落ち、w は信仰が厚生を支える強さ、b はもとの信仰。 -/
-def four (t d w b : ℚ) : Fin 4 → Prop
-  | 0 => t = 1
-  | 1 => w * b ≤ w * (b - d)
-  | 2 => 0 < w
-  | 3 => t = 1 → 0 < d
+/-- 五つの条件。v = 1 は教えが真実であること、t = 1 は教えが「来世はない」を含むこと、d は信仰の落ち、w は信仰が厚生を支える強さ、b はもとの信仰。 -/
+def five (v t d w b : ℚ) : Fin 5 → Prop
+  | 0 => v = 1
+  | 1 => t = 1
+  | 2 => v = 1 → w * b ≤ w * (b - d)
+  | 3 => 0 < w
+  | 4 => t = 1 → 0 < d
 
-/-- 四つは、同時には成り立たない。 -/
-theorem four_clash (t d w b : ℚ) : ¬ ∀ i, four t d w b i := by
+/-- 五つは、同時には成り立たない。 -/
+theorem five_clash (v t d w b : ℚ) : ¬ ∀ i, five v t d w b i := by
   intro h
-  have h0 : t = 1 := h 0
-  have h1 : w * b ≤ w * (b - d) := h 1
-  have h2 : 0 < w := h 2
-  have h3 : 0 < d := h 3 h0
-  nlinarith [mul_pos h2 h3]
+  have h2 : w * b ≤ w * (b - d) := h 2 (h 0)
+  have h3 : 0 < w := h 3
+  have h4 : 0 < d := h 4 (h 1)
+  nlinarith [mul_pos h3 h4]
 
-/-- どの一つを外しても、残りの三つは両立する。 -/
-theorem three_of_four (i : Fin 4) : ∃ t d w b : ℚ, 0 ≤ d ∧ d ≤ b ∧ b ≤ 1 ∧ 0 ≤ w ∧
-    ¬ four t d w b i ∧ ∀ j, j ≠ i → four t d w b j := by
-  fin_cases i
-  · refine ⟨0, 0, 1, 1, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num [four], fun j hj => ?_⟩
-    fin_cases j <;> first | exact absurd rfl hj | norm_num [four]
-  · refine ⟨1, 1/2, 1, 1, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num [four], fun j hj => ?_⟩
-    fin_cases j <;> first | exact absurd rfl hj | norm_num [four]
-  · refine ⟨1, 1/2, 0, 1, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num [four], fun j hj => ?_⟩
-    fin_cases j <;> first | exact absurd rfl hj | norm_num [four]
-  · refine ⟨1, 0, 1, 1, by norm_num, by norm_num, by norm_num, by norm_num, by norm_num [four], fun j hj => ?_⟩
-    fin_cases j <;> first | exact absurd rfl hj | norm_num [four]
+/-- 一つだけを破る世界(v, t, d, w, b)。 -/
+def without : Fin 5 → ℚ × ℚ × ℚ × ℚ × ℚ
+  | 0 => (0, 1, 1/2, 1, 1)
+  | 1 => (1, 0, 0, 1, 1)
+  | 2 => (1, 1, 1/2, 1, 1)
+  | 3 => (1, 1, 1/2, 0, 1)
+  | 4 => (1, 1, 0, 1, 1)
+
+/-- どの一つを外しても、残りの四つは両立する。 -/
+theorem four_of_five (i : Fin 5) : ∃ v t d w b : ℚ, 0 ≤ d ∧ d ≤ b ∧ b ≤ 1 ∧ 0 ≤ w ∧
+    ¬ five v t d w b i ∧ ∀ j, j ≠ i → five v t d w b j := by
+  refine ⟨(without i).1, (without i).2.1, (without i).2.2.1, (without i).2.2.2.1, (without i).2.2.2.2,
+    ?_, ?_, ?_, ?_, ?_, fun j hj => ?_⟩
+  · fin_cases i <;> norm_num [without]
+  · fin_cases i <;> norm_num [without]
+  · fin_cases i <;> norm_num [without]
+  · fin_cases i <;> norm_num [without]
+  · fin_cases i <;> norm_num [five, without]
+  · fin_cases i <;> fin_cases j <;> first | exact absurd rfl hj | norm_num [five, without]
 
 /-! ## 第2章 証明も反証もできない -/
 
