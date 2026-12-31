@@ -68,6 +68,34 @@ theorem stay (e l s : ℝ) (h : 0 < 1 - (1 - e) * (1 - l)) :
   rw [eq_div_iff h.ne']
   constructor <;> intro H <;> linarith
 
+/-- 種火 z が減らないのは、危機で去る人が、救いに出会って加わる人を超えないとき、そのときに限る。 -/
+theorem hold_iff (b d r x z : ℝ) (h : 0 < d) :
+    z ≤ z - d * ((1 - x) * (b * z)) + d * (x * (r * (1 - z))) ↔ (1 - x) * (b * z) ≤ x * (r * (1 - z)) := by
+  constructor <;> intro H
+  · by_contra K
+    have := mul_pos h (sub_pos.2 (not_le.1 K))
+    linarith
+  · have := mul_nonneg h.le (sub_nonneg.2 H)
+    linarith
+
+/-- 水飲み場に出会う率が u を下回らないかぎり、種火は、率 u での釣り合い v を下回らない。 -/
+theorem seed_floor (b d r u v x z : ℝ) (h1 : 0 ≤ d) (h2 : d ≤ 1) (h3 : 0 ≤ b) (h4 : b ≤ 1) (h5 : 0 ≤ r) (h6 : r ≤ 1)
+    (h7 : 0 ≤ u) (h8 : u ≤ x) (h9 : x ≤ 1) (h10 : 0 ≤ v) (h11 : v ≤ 1) (h12 : v ≤ z)
+    (h13 : (1 - u) * (b * v) = u * (r * (1 - v))) :
+    v ≤ z - d * ((1 - x) * (b * z)) + d * (x * (r * (1 - z))) := by
+  have a1 := mul_nonneg (sub_nonneg.2 h9) (sub_nonneg.2 h4)
+  have a2 := mul_nonneg (h7.trans h8) (sub_nonneg.2 h6)
+  have k : 0 ≤ 1 - ((1 - x) * b + x * r) := by linarith
+  have k' : 0 ≤ (1 - d) + d * (1 - ((1 - x) * b + x * r)) := add_nonneg (sub_nonneg.2 h2) (mul_nonneg h1 k)
+  have a3 := mul_nonneg (sub_nonneg.2 h12) k'
+  have a4 := mul_nonneg h1 (mul_nonneg (sub_nonneg.2 h8) (add_nonneg (mul_nonneg h5 (sub_nonneg.2 h11)) (mul_nonneg h3 h10)))
+  have a5 : d * ((1 - u) * (b * v)) = d * (u * (r * (1 - v))) := by rw [h13]
+  linarith
+
+/-- 占いが人を歩かせるとき、救いに出会えるのは、水飲み場が置いてあるとき、そのときに限る。 -/
+theorem lot_iff (w x : ℝ) (h : 0 < w) : 0 < w * x ↔ 0 < x :=
+  ⟨fun H => (mul_pos_iff_of_pos_left h).1 H, fun H => mul_pos h H⟩
+
 /-- 同じ見聞を同じ確からしさで生む二つの仮説は、見聞のあとも、比が前のままである。 -/
 theorem five_minutes (a c s t : ℝ) (h1 : 0 < a) (h2 : 0 < t) (h3 : c = a) : s * a / (t * c) = s / t := by
   subst h3; field_simp
