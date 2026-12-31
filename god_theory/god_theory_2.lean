@@ -92,9 +92,30 @@ theorem seed_floor (b d r u v x z : ℝ) (h1 : 0 ≤ d) (h2 : d ≤ 1) (h3 : 0 �
   have a5 : d * ((1 - u) * (b * v)) = d * (u * (r * (1 - v))) := by rw [h13]
   linarith
 
-/-- 占いが人を歩かせるとき、救いに出会えるのは、水飲み場が置いてあるとき、そのときに限る。 -/
-theorem lot_iff (w x : ℝ) (h : 0 < w) : 0 < w * x ↔ 0 < x :=
-  ⟨fun H => (mul_pos_iff_of_pos_left h).1 H, fun H => mul_pos h H⟩
+/-- 水のうち割合 w をくじで置くとき、置く人の目に入らない所(割合 k)に水が届くのは、w > 0 のとき、そのときに限る。 -/
+theorem lot_iff (k w : ℝ) (h : 0 < k) : 0 < w * k ↔ 0 < w :=
+  ⟨fun H => (mul_pos_iff_of_pos_right h).1 H, fun H => mul_pos H h⟩
+
+/-- くじを混ぜると当たりが減るのは、くじの当たり q が見立ての当たり h より低いとき、そのときに限る。 -/
+theorem lot_price (h q w : ℝ) (h1 : 0 < w) : (1 - w) * h + w * q < h ↔ q < h := by
+  constructor <;> intro H
+  · by_contra K
+    have := mul_nonneg h1.le (sub_nonneg.2 (not_lt.1 K))
+    linarith
+  · have := mul_pos h1 (sub_pos.2 H)
+    linarith
+
+/-- 指された所を見て「要る」と読んだとき、当たりがくじより上がるのは、読みが効く(c < a)とき、そのときに限る。 -/
+theorem read_iff (a c q : ℝ) (h1 : 0 < q) (h2 : q < 1) (h3 : 0 < q * a + (1 - q) * c) :
+    q < q * a / (q * a + (1 - q) * c) ↔ c < a := by
+  have k := mul_pos h1 (sub_pos.2 h2)
+  rw [lt_div_iff₀ h3]
+  constructor <;> intro H
+  · by_contra K
+    have := mul_nonneg k.le (sub_nonneg.2 (not_lt.1 K))
+    linarith
+  · have := mul_pos k (sub_pos.2 H)
+    linarith
 
 /-- 同じ見聞を同じ確からしさで生む二つの仮説は、見聞のあとも、比が前のままである。 -/
 theorem five_minutes (a c s t : ℝ) (h1 : 0 < a) (h2 : 0 < t) (h3 : c = a) : s * a / (t * c) = s / t := by
