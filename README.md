@@ -33,6 +33,7 @@ JRF は『宗教学雑考集』にこう書きました。
 | 13 | [多層目的 第1冊](multilayer_purpose/multilayer_purpose_1.ipynb) [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JRF-2018/religious_studies/blob/master/multilayer_purpose/multilayer_purpose_1.ipynb) | **目的がいくつもあるとき、どうまとめればよいのか**<br>《目的の多層性》を数理で確かめる。和でも最大値でもない最適化と「怒らせない」調整 | なし | 0.1.5 |
 | 14 | [多層目的 第2冊](multilayer_purpose/multilayer_purpose_2.ipynb) [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JRF-2018/religious_studies/blob/master/multilayer_purpose/multilayer_purpose_2.ipynb) | **目的のまとまりは、学習の中で自然に現れるのか**<br>学習させた主体の中に、目的ごとの集まりができるかを調べる | 13 | 0.2.3 |
 | 15 | [我と我々 第1冊](i_and_we/i_and_we_1.ipynb) [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JRF-2018/religious_studies/blob/master/i_and_we/i_and_we_1.ipynb) | **「我思う」から言えるのは、どこまでなのか**<br>二つの端末につながった AI の例、内からは見分けられないこと、「初めから我々と見るべきだった」と言える条件、孤独と「Imaginary に留める」、見方が覆る場面 | なし | 0.1.2 |
+| 16 | [生きることと、べきこと 第1冊](life_ought/life_ought_1.ipynb) [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JRF-2018/religious_studies/blob/master/life_ought/life_ought_1.ipynb) | **「総体として生きたい」から、「べき」は出てくるのか**<br>残骸を手本にして続きやすいものが残ること、急に現れる支え合いの網、「べき」を見る第三者、託された務め、宇宙に広がること、「不滅の魂」と過去への取り分 | なし(1、15 があると深く読める) | 0.1 |
 
 **短く読むなら**、1 → 4 → 6 の三冊です。1 で土台の定理を、4 でシリーズ全体のまとめを、6 で神の側から見た話を読めます。4 の途中で第2冊、第3冊の仕組みが出てきたら、そこだけ戻ってください。
 
@@ -43,6 +44,7 @@ JRF は『宗教学雑考集』にこう書きました。
 - 仏教、涅槃、来世: 11、12(先に 1)。追善: 9
 - 目的の多層性、AI や最適化: 13、14(ほかの冊を読んでいなくても読めます)
 - 「我思う」、自己と他者: 15(短く、ほかの冊を読んでいなくても読めます)
+- 生きること、存在と当為、道徳: 16
 
 **各ノートの読み方。** 冒頭に、結論を番号つきで先に書いてあります。まずそこを読み、気になる章へ進んでください。証明のコードとその出力は、飛ばしても話はつながります。
 
@@ -59,7 +61,7 @@ JRF は『宗教学雑考集』にこう書きました。
 
 - [sympy_matrix_tools](https://github.com/JRF-2018/sympy_matrix_tools)(smt): SymPy の上の証明の道具。Lean の定理と、同じ名前で並べています。
 - [Lean 4](https://lean-lang.org/) と Mathlib: 各ノートの付録Aで、書き出した `.lean` をまとめて確かめます。
-- [mext](https://github.com/JRF-2018/mext): 論証を書く言語 Matcha と、デフォルト論理の Extension の計算(神の理論、涅槃と社会、我と我々で使います)。
+- [mext](https://github.com/JRF-2018/mext): 論証を書く言語 Matcha と、デフォルト論理の Extension の計算(神の理論、涅槃と社会、我と我々、生きることと、べきことで使います)。
 
 走らせ直すときは、ノートを上から順に実行してください。足りないものは、ノートが自分で入れます。Lean を初めて使うときは、Mathlib を取ってくるのに 10 分ほどと、10GB ほどの場所が要ります。多層目的 第2冊は、同じ場所に `emerge_results.pkl` があれば、学習(20 分以上)を省きます。
 
