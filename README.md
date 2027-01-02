@@ -22,16 +22,17 @@ JRF は『宗教学雑考集』にこう書きました。
 | 2 | [有神論の基本定理 第2冊](theism_theorem/theism_theorem_2.ipynb) [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JRF-2018/religious_studies/blob/master/theism_theorem/theism_theorem_2.ipynb) | **信仰は、何によって保たれるのか**<br>占い、祈り、感謝、タブー、祭り、現実の救い | 1 | 0.2.2 |
 | 3 | [有神論の基本定理 第3冊](theism_theorem/theism_theorem_3.ipynb) [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JRF-2018/religious_studies/blob/master/theism_theorem/theism_theorem_3.ipynb) | **誰が信じるべきなのか**<br>立て直しの種火、核となる層の理解と目覚め、兄弟愛、他人は善という錯覚 | 1、2 | 0.2 |
 | 4 | [有神論の基本定理 第4冊](theism_theorem/theism_theorem_4.ipynb) [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JRF-2018/religious_studies/blob/master/theism_theorem/theism_theorem_4.ipynb) | **全部を一緒にしても壊れないか。理由を知っても、信じられるか**<br>三冊の前提の無矛盾と独立、種火と見る人と声、神の有無からの独立、理由は隠すべきか、「神を愛し隣人を愛する」との両立 | 1〜3 | 0.2.1 |
-| 5 | [神の理論 第1冊](god_theory/god_theory_1.ipynb) [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JRF-2018/religious_studies/blob/master/god_theory/god_theory_1.ipynb) | **全知と全能は両立するのか**<br>mext(デフォルト論理)の二つの Extension とみて、そのあいだの誘因を調べる。「くつがえす力」は善か | なし(4.3 節だけ、12 と関係がある) | 0.8 |
+| 5 | [神の理論 第1冊](god_theory/god_theory_1.ipynb) [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JRF-2018/religious_studies/blob/master/god_theory/god_theory_1.ipynb) | **全知と全能は両立するのか**<br>mext(デフォルト論理)の二つの Extension とみて、そのあいだの誘因を調べる。「くつがえす力」は善か | なし(4.3 節だけ、13 と関係がある) | 0.8 |
 | 6 | [神の理論 第2冊](god_theory/god_theory_2.ipynb) [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JRF-2018/religious_studies/blob/master/god_theory/god_theory_2.ipynb) | **全能の神が、なぜ作り込みをするのか。奇跡の証拠は、なぜ残らないのか**<br>直接に手を入れない神、奇跡をしない約束、奇跡の証拠が薄れることの働き、人が備え偶然に出会う救いと占い、世界五分前仮説と神の目的 | なし(5 の問いを受ける。4 があると深く読める) | 0.3.1 |
 | 7 | [神の理論 第3冊](god_theory/god_theory_3.ipynb) [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JRF-2018/religious_studies/blob/master/god_theory/god_theory_3.ipynb) | **神はなぜ悪を許すのか。救われない人をどう考えるのか**<br>許せる悪の上限、システムとしての悪と裁き、足りない善を善とすること、報われずに死ぬ人、信じさせることと欺くことの境目 | 6(1、2 があると深く読める) | 0.1.3 |
 | 8 | [神の理論 第4冊](god_theory/god_theory_4.ipynb) [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JRF-2018/religious_studies/blob/master/god_theory/god_theory_4.ipynb) | **社会を一から始めるとき、何が要るのか。神の顔は、いくつに分かれるのか**<br>大勢を一度に動かす「くつがえす力」、小さく始めてゆっくり増やす道、応報・公共事業・自由の三つの構え、社会の大きさとまとまりの数、四冊の前提が矛盾しないことの証明 | 5〜7(1 があると読みやすい) | 0.2.2 |
 | 9 | [神の理論 第5冊](god_theory/god_theory_5.ipynb) [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JRF-2018/religious_studies/blob/master/god_theory/god_theory_5.ipynb) | **死後の救いは、現実に何をするのか。救われない人を見て、なぜ信仰は失われないのか**<br>虚の世界の救いと本人の努力、追善とその弊害、アシュアリーの三人兄弟、「独立のための犠牲」、自分に厳しい数え方、諦めることと引き受けること | 7(2 があると深く読める) | 0.2.1 |
 | 10 | [神の理論 第6冊](god_theory/god_theory_6.ipynb) [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JRF-2018/religious_studies/blob/master/god_theory/god_theory_6.ipynb) | **現実の救いが減ったとき、どの信仰が、いつ崩れるのか**<br>三つの神義論と「苦しむなら罪があるはずだ」の比較、崩れないことの代金、人が従い続ける条件、落ちた社会を戻すもの、おそれと引き受けること、神の理論六冊のまとめ | 9(1、2 があると深く読める) | 0.1 |
 | 11 | [涅槃と社会 第1冊](nirvana_society/nirvana_society_1.ipynb) [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JRF-2018/religious_studies/blob/master/nirvana_society/nirvana_society_1.ipynb) | **「都合の悪い真実はない」は、いつ成り立つのか**<br>来世はないという教えと、因果応報の信仰の衝突、「善は報われる」が証明も反証もできないこと、理解と慈しみによる直し方、教えを急いで広めたときの谷 | 1(4 があると深く読める) | 0.3 |
-| 12 | [多層目的 第1冊](multilayer_purpose/multilayer_purpose_1.ipynb) [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JRF-2018/religious_studies/blob/master/multilayer_purpose/multilayer_purpose_1.ipynb) | **目的がいくつもあるとき、どうまとめればよいのか**<br>《目的の多層性》を数理で確かめる。和でも最大値でもない最適化と「怒らせない」調整 | なし | 0.1.5 |
-| 13 | [多層目的 第2冊](multilayer_purpose/multilayer_purpose_2.ipynb) [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JRF-2018/religious_studies/blob/master/multilayer_purpose/multilayer_purpose_2.ipynb) | **目的のまとまりは、学習の中で自然に現れるのか**<br>学習させた主体の中に、目的ごとの集まりができるかを調べる | 12 | 0.2.3 |
-| 14 | [我と我々 第1冊](i_and_we/i_and_we_1.ipynb) [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JRF-2018/religious_studies/blob/master/i_and_we/i_and_we_1.ipynb) | **「我思う」から言えるのは、どこまでなのか**<br>二つの端末につながった AI の例、内からは見分けられないこと、「初めから我々と見るべきだった」と言える条件、孤独と「Imaginary に留める」、見方が覆る場面 | なし | 0.1.2 |
+| 12 | [涅槃と社会 第2冊](nirvana_society/nirvana_society_2.ipynb) [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JRF-2018/religious_studies/blob/master/nirvana_society/nirvana_society_2.ipynb) | **戒は、この世の報いを建てられるのか**<br>個人の涅槃と他人の苦、来世の信仰が去る速さと報いが育つ速さ、軽い罪と重い罪、荒廃世界の幻想、集まれば残り散らばれば消えること、捨て扶持 | 11(8 があると深く読める) | 0.1 |
+| 13 | [多層目的 第1冊](multilayer_purpose/multilayer_purpose_1.ipynb) [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JRF-2018/religious_studies/blob/master/multilayer_purpose/multilayer_purpose_1.ipynb) | **目的がいくつもあるとき、どうまとめればよいのか**<br>《目的の多層性》を数理で確かめる。和でも最大値でもない最適化と「怒らせない」調整 | なし | 0.1.5 |
+| 14 | [多層目的 第2冊](multilayer_purpose/multilayer_purpose_2.ipynb) [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JRF-2018/religious_studies/blob/master/multilayer_purpose/multilayer_purpose_2.ipynb) | **目的のまとまりは、学習の中で自然に現れるのか**<br>学習させた主体の中に、目的ごとの集まりができるかを調べる | 13 | 0.2.3 |
+| 15 | [我と我々 第1冊](i_and_we/i_and_we_1.ipynb) [![Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/JRF-2018/religious_studies/blob/master/i_and_we/i_and_we_1.ipynb) | **「我思う」から言えるのは、どこまでなのか**<br>二つの端末につながった AI の例、内からは見分けられないこと、「初めから我々と見るべきだった」と言える条件、孤独と「Imaginary に留める」、見方が覆る場面 | なし | 0.1.2 |
 
 **短く読むなら**、1 → 4 → 6 の三冊です。1 で土台の定理を、4 でシリーズ全体のまとめを、6 で神の側から見た話を読めます。4 の途中で第2冊、第3冊の仕組みが出てきたら、そこだけ戻ってください。
 
@@ -39,9 +40,9 @@ JRF は『宗教学雑考集』にこう書きました。
 
 - 宗教と社会の関係: 1 から順に 4 まで
 - 神の全知・全能、奇跡、世界五分前仮説、神義論: 5、6、7、9、10
-- 仏教、涅槃、来世: 11(先に 1)。追善: 9
-- 目的の多層性、AI や最適化: 12、13(ほかの冊を読んでいなくても読めます)
-- 「我思う」、自己と他者: 14(短く、ほかの冊を読んでいなくても読めます)
+- 仏教、涅槃、来世: 11、12(先に 1)。追善: 9
+- 目的の多層性、AI や最適化: 13、14(ほかの冊を読んでいなくても読めます)
+- 「我思う」、自己と他者: 15(短く、ほかの冊を読んでいなくても読めます)
 
 **各ノートの読み方。** 冒頭に、結論を番号つきで先に書いてあります。まずそこを読み、気になる章へ進んでください。証明のコードとその出力は、飛ばしても話はつながります。
 
