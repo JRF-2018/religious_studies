@@ -85,6 +85,18 @@ theorem teacher_pays (g m s : ℝ) (hg : g = s + (1 - s)) (hm : m = s - (1 - s))
 theorem credit_gap (g m s : ℝ) (hg : g = s) (hm : m = -(1 - s)) : g - m = 1 := by
   rw [hg, hm]; ring
 
+/-- 「救えたら神のおかげ、救えなければ私の不足」の二つの欄の和は、ふつうの帳簿 s − (1 − s) と同じである。 -/
+theorem one_ledger (g m s : ℝ) (hg : g = s) (hm : m = -(1 - s)) : g + m = s - (1 - s) := by
+  rw [hg, hm]; ring
+
+/-- 外れを師の理論の負けとする数え方の和は 2 s で、救えなかった分が消えている。 -/
+theorem loss_vanishes (g m s : ℝ) (hg : g = s + (1 - s)) (hm : m = s - (1 - s)) : g + m = 2 * s := by
+  rw [hg, hm]; ring
+
+/-- 自分の不足だけを見て選んでも、ふつうの帳簿で選んでも、選ぶものは同じである。 -/
+theorem same_choice (s t : ℝ) : -(1 - s) ≤ -(1 - t) ↔ s - (1 - s) ≤ t - (1 - t) := by
+  constructor <;> intro H <;> linarith
+
 /-! ## 第6章 諦めるか、引き受けるか -/
 
 /-- 救われない人を見て引き受ける人が w a (1 − x) だけ増え、d x だけ減るとき、落ち着く所は w a/(w a + d) である。 -/
@@ -106,6 +118,10 @@ theorem imitate (x r s : ℝ) (hr : 0 < r) : x = x + r * (s - x) ↔ x = s := by
   · have : r * (s - x) = 0 := by linarith
     rcases mul_eq_zero.1 this with h | h <;> linarith
   · rw [H]; ring
+
+/-- 引き受ける人々の落ち着く所が、神の救う割合 s を超えるのは、s d < (1 − s) w a のとき、そのときに限る。 -/
+theorem beyond_iff (w a d s : ℝ) (h : 0 < w * a + d) : s < w * a / (w * a + d) ↔ s * d < (1 - s) * (w * a) := by
+  rw [lt_div_iff₀ h]; constructor <;> intro H <;> linarith
 
 /-! ## 第7章 前提は、矛盾しない -/
 
